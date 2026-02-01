@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skill Assessment</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      text-align: center;
+    }
+    .card {
+      width: 60%;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #0066ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #90caf9;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Skill Assessment</h1>
+
+<div class="card">
+  <p><b>Skill:</b> <span id="skillName"></span></p>
+
+  <h3>Question</h3>
+  <p id="questionBox">Click below to generate your question.</p>
+
+  <button id="generateBtn" onclick="generateQuestion()">Generate Question</button>
+
+  <h3>Your Answer</h3>
+  <textarea id="answer" placeholder="Write your answer here..."></textarea>
+
+  <button id="submitBtn" onclick="submitAnswer()">Submit Answer</button>
+</div>
+
+<script>
+  const skill = localStorage.getItem("skill") || "Python";
+  document.getElementById("skillName").innerText = skill;
+
+  let currentQuestion = "";
+
+  // ✅ Generate Question (ONE API CALL)
+  async function generateQuestion() {
+    if (currentQuestion) {
+      alert("Question already generated.");
+      return;
+    }
+
+    const response = await fetch("http://localhost:3000/generate-question", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ skill })
+    });
+
+    const data = await response.json();
+    currentQuestion = data.question;
+    document.getElementById("questionBox").innerText = currentQuestion;
+
+    // Disable generate button after success
+    document.getElementById("generateBtn").disabled = true;
+  }
+
+  // ✅ Evaluate Answer (ONE API CALL ONLY)
+  async function submitAnswer() {
+    if (!currentQuestion) {
+      alert("Please generate a question first.");
+      return;
+    }
+
+    const answer = document.getElementById("answer").value.trim();
+    if (!answer) {
+      alert("Please write your answer.");
+      return;
+    }
+
+    // 🔒 Prevent multiple submissions
+    document.getElementById("submitBtn").disabled = true;
+    document.getElementById("submitBtn").innerText = "Evaluating...";
+
+    try {
+      const response = await fetch("http://localhost:3000/evaluate-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: currentQuestion,
+          answer: answer
+        })
+      });
+
+      const data = await response.json();
+
+      localStorage.setItem("score", data.score);
+      localStorage.setItem("feedback", data.feedback);
+
+      window.location.href = "result.html";
+
+    } catch (error) {
+      alert("Evaluation failed");
+      console.error(error);
+    }
+  }
+</script>
+
+</body>
+</html>

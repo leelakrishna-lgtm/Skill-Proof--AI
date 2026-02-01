@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skill Verification Result</title>
+
+  <style>
+    /* -------- PAGE CENTERING -------- */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e3f2fd, #f5faff);
+      font-family: Arial, sans-serif;
+    }
+
+    /* -------- CARD -------- */
+    .card {
+      background: white;
+      padding: 40px;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #0d47a1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 15px 0;
+      color: #1565c0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .badge-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge-warning {
+      background: #fff8e1;
+      color: #f57f17;
+    }
+
+    .badge-danger {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 30px;
+      font-size: 16px;
+      background: #1565c0;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0d47a1;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Skill Verification Result</h2>
+
+  <p><b>Name:</b> <span id="name"></span></p>
+  <p><b>Skill:</b> <span id="skill"></span></p>
+
+  <h1 id="scoreText">0%</h1>
+  <div id="verdict" class="badge"></div>
+
+  <p style="margin-top:20px;"><b>AI Feedback</b></p>
+  <p id="feedback" style="font-style: italic;"></p>
+
+  <button onclick="window.location.href='employer.html'">
+    View Employer Dashboard
+  </button>
+</div>
+
+<script>
+  const name = localStorage.getItem("name") || "Candidate";
+  const skill = localStorage.getItem("skill") || "Not selected";
+  const score = Number(localStorage.getItem("score") || 0);
+  const feedback = localStorage.getItem("feedback") || "No feedback available";
+
+  document.getElementById("name").innerText = name;
+  document.getElementById("skill").innerText = skill;
+  document.getElementById("scoreText").innerText = score + "%";
+  document.getElementById("feedback").innerText = feedback;
+
+  const verdictEl = document.getElementById("verdict");
+
+  if (score >= 70) {
+    verdictEl.innerText = "✅ Skill Verified";
+    verdictEl.classList.add("badge-success");
+  } else if (score >= 40) {
+    verdictEl.innerText = "⚠️ Partial Skill – Needs Improvement";
+    verdictEl.classList.add("badge-warning");
+  } else {
+    verdictEl.innerText = "❌ Certificate Only – Skill Not Proven";
+    verdictEl.classList.add("badge-danger");
+  }
+</script>
+
+</body>
+</html>

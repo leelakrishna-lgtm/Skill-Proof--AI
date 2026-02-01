@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h2>Employer Dashboard</h2>
+
+<p><b>Candidate:</b> <span id="name"></span></p>
+<p><b>Verified Skill:</b> <span id="skill"></span></p>
+<p><b>Score:</b> <span id="score"></span>%</p>
+
+<p class="highlight">
+Hiring decision based on proven skills, not certificates.
+</p>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("name");
+document.getElementById("skill").innerText = localStorage.getItem("skill");
+document.getElementById("score").innerText = localStorage.getItem("score");
+</script>
+
+<style>
+    body {
+  font-family: Arial;
+  text-align: center;
+  background: #f5f5f5;
+}
+
+h1, h2 {
+  color: #222;
+}
+
+input, select {
+  padding: 8px;
+  width: 250px;
+  margin: 6px;
+}
+
+button {
+  padding: 10px 25px;
+  background: #0066ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0044aa;
+}
+
+.highlight {
+  background: #e3f2fd;
+  padding: 10px;
+  margin: 10px;
+  font-weight: bold;
+}
+
+</style>
+
+</body>
+</html>

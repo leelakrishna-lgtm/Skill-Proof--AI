@@ -1,0 +1,178 @@
+    <!DOCTYPE html>
+<html>
+<head>
+  <title>Candidate Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .card {
+      background: white;
+      padding: 25px;
+      max-width: 520px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      text-align: left;
+    }
+
+    .step {
+      font-size: 14px;
+      color: #0066ff;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .upload-box {
+      border: 2px dashed #90caf9;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      margin: 10px 0;
+      transition: background 0.3s;
+    }
+
+    .upload-box:hover {
+      background: #e3f2fd;
+    }
+
+    .upload-icon {
+      font-size: 32px;
+      color: #0066ff;
+    }
+
+    .file-name {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #555;
+      margin: 10px 0;
+    }
+
+    .preview {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Candidate Dashboard</h2>
+
+<div class="card">
+
+  <div class="step">Step 2 of 3: Upload Certificate & Verify Skill</div>
+
+  <p>
+    Welcome, <b><span id="name"></span></b> 👋
+  </p>
+
+  <p class="info">
+    Upload your certificate and select the skill you want to verify.
+    The assessment evaluates your <b>real knowledge</b>.
+  </p>
+
+  <!-- CERTIFICATE UPLOAD -->
+  <label><b>Upload Certificate</b></label>
+
+  <div class="upload-box" onclick="openFile()">
+    <div class="upload-icon">📤</div>
+    <div>Click to upload certificate</div>
+    <div class="file-name" id="fileName"></div>
+  </div>
+
+  <input type="file" id="certificate" accept=".pdf,.jpg,.png" onchange="showFileName()">
+
+  <!-- SKILL SELECTION -->
+  <label><b>Select Skill</b></label>
+  <select id="skill" onchange="showSkillInfo()">
+    <option value="">-- Select a Skill --</option>
+    <option value="web">Web Development</option>
+    <option value="java">Java Programming</option>
+    <option value="PYTHON">PYTHON</option>
+    <option value="C++">C++</option>
+  </select>
+
+  <div class="preview" id="skillPreview"></div>
+
+  <br>
+
+  <button onclick="startTest()">Verify Skill</button>
+
+</div>
+
+<script>
+  // Display name
+  document.getElementById("name").innerText =
+    localStorage.getItem("name") || "Candidate";
+
+  function openFile() {
+    document.getElementById("certificate").click();
+  }
+
+  function showFileName() {
+    const fileInput = document.getElementById("certificate");
+    const fileNameDiv = document.getElementById("fileName");
+
+    if (fileInput.files.length > 0) {
+      fileNameDiv.innerText = "✔ Uploaded: " + fileInput.files[0].name;
+    } else {
+      fileNameDiv.innerText = "";
+    }
+  }
+
+  function showSkillInfo() {
+    const skill = document.getElementById("skill").value;
+    const preview = document.getElementById("skillPreview");
+
+    if (skill === "web") {
+      preview.innerText = "✔ Topics: HTML, CSS, JavaScript basics";
+    } else if (skill === "java") {
+      preview.innerText = "✔ Topics: Core Java, OOP concepts";
+    } else {
+      preview.innerText = "";
+    }
+  }
+
+  function startTest() {
+    const fileInput = document.getElementById("certificate");
+    const skill = document.getElementById("skill").value;
+
+    if (!fileInput.files.length) {
+      alert("Please upload your certificate");
+      return;
+    }
+
+    if (!skill) {
+      alert("Please select a skill to verify");
+      return;
+    }
+
+    // Save info (basic version)
+    localStorage.setItem("skill", skill);
+    localStorage.setItem("certificateName", fileInput.files[0].name);
+
+    window.location.href = "assessment.html";
+  }
+</script>
+<link rel="stylesheet" href="../css/css.css">
+</body>
+</html>
